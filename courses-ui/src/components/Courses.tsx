@@ -1,13 +1,20 @@
 import { useGetCourses } from "../hooks/courses/useGetCourses";
+import { Course } from "./courses/Course";
+import { CourseForm } from "./courses/CourseForm";
 
 export const Courses = () => {
-  useGetCourses();
+  const { courses } = useGetCourses();
 
   // console.log(data);
 
   return (
-    <div>
-      <h2>Courses Component</h2>
+    <div style={{border: "1px solid red", padding: "10px"}}>
+      <h2>Courses List</h2>
+      {courses.map((course) => (
+        <Course key={course.id} course={course} />
+      ))}
+
+      <CourseForm />
     </div>
   );
 }
